@@ -374,10 +374,16 @@ def formatar_percentual(valor):
     return f"{valor:.1f}%".replace(".", ",")
 
 
+# def dividir_seguro(numerador, denominador):
+#    if denominador == 0 or pd.isna(denominador):
+#        return 0
+#   return numerador / denominador
+
+import numpy as np
+
 def dividir_seguro(numerador, denominador):
-    if denominador == 0 or pd.isna(denominador):
-        return 0
-    return numerador / denominador
+    # Tratamento para quando denominador é uma série do Pandas
+    return np.where((denominador == 0) | (pd.isna(denominador)), 0, numerador / denominador)
 
 
 def exibir_card_kpi(titulo, valor, subtitulo=None, status="normal"):
